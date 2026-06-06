@@ -1,0 +1,827 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Variedades Carmen | Hogar & Estilo</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    
+    <style>
+        /* --- variables y configuración general --- */
+        :root {
+            --bg-primary: #0f0f12;
+            --bg-secondary: #1a1a22;
+            --accent-gold: #d4af37;
+            --text-light: #f5f5f7;
+            --text-muted: #a0a0aa;
+            --neon-glow: 0 0 12px #d4af37, 0 0 25px rgba(212, 175, 55, 0.4);
+            --neon-click: 0 0 20px #00f3ff, 0 0 40px rgba(0, 243, 255, 0.6);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-primary);
+            color: var(--text-light);
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, .brand-logo {
+            font-family: 'Playfair Display', serif;
+        }
+
+        /* --- destellos interactivos (efecto neón) --- */
+        .neon-btn {
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        .neon-btn:hover {
+            box-shadow: var(--neon-glow);
+            transform: translateY(-2px);
+        }
+        .neon-btn:active {
+            box-shadow: var(--neon-click);
+            transform: scale(0.98);
+        }
+
+        /* --- header & navegación --- */
+        header {
+            background: rgba(26, 26, 34, 0.95);
+            backdrop-filter: blur(10px);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .brand-logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--accent-gold);
+            text-decoration: none;
+            letter-spacing: 1px;
+        }
+
+        .nav-actions {
+            display: flex;
+            gap: 1.5rem;
+            align-items: center;
+        }
+
+        .nav-btn {
+            background: transparent;
+            border: none;
+            color: var(--text-light);
+            font-size: 1.2rem;
+            position: relative;
+            padding: 0.5rem;
+        }
+
+        .cart-count {
+            position: absolute;
+            top: -2px;
+            right: -5px;
+            background: var(--accent-gold);
+            color: #000;
+            font-size: 0.75rem;
+            font-weight: bold;
+            padding: 2px 6px;
+            border-radius: 50%;
+        }
+
+        /* --- hero banner comercial --- */
+        .hero {
+            margin-top: 70px;
+            height: 60vh;
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(15,15,18,1)), url('https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?q=80&w=1600&auto=format&fit=crop') center/cover;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 2rem;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            color: #fff;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.8);
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: var(--text-muted);
+            max-width: 600px;
+            margin-bottom: 2rem;
+        }
+
+        /* --- categorías / catálogos --- */
+        .categories-nav {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 2rem;
+            display: flex;
+            gap: 1rem;
+            overflow-x: auto;
+            white-space: nowrap;
+        }
+
+        .categories-nav::-webkit-scrollbar {
+            height: 5px;
+        }
+        .categories-nav::-webkit-scrollbar-thumb {
+            background: var(--accent-gold);
+            border-radius: 10px;
+        }
+
+        .cat-chip {
+            padding: 0.6rem 1.5rem;
+            background: var(--bg-secondary);
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            border-radius: 30px;
+            color: var(--text-light);
+            font-weight: 600;
+            text-transform: capitalize;
+        }
+
+        .cat-chip.active {
+            background: var(--accent-gold);
+            color: #000;
+        }
+
+        /* --- tienda / productos --- */
+        .shop-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 2.5rem;
+        }
+
+        .product-card {
+            background: var(--bg-secondary);
+            border-radius: 15px;
+            overflow: hidden;
+            border: 1px solid rgba(255,255,255,0.05);
+            transition: transform 0.3s ease;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .product-img-box {
+            position: relative;
+            height: 320px;
+            background: #252530;
+        }
+
+        .product-img-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .product-tag {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            background: rgba(0, 0, 0, 0.75);
+            color: var(--accent-gold);
+            padding: 4px 10px;
+            font-size: 0.8rem;
+            border-radius: 20px;
+            border: 1px solid var(--accent-gold);
+            text-transform: capitalize;
+        }
+
+        .product-info {
+            padding: 1.5rem;
+            text-align: center;
+        }
+
+        .product-title {
+            font-size: 1.25rem;
+            margin-bottom: 0.5rem;
+            color: #fff;
+        }
+
+        .product-price {
+            color: var(--accent-gold);
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        .btn-add-cart {
+            width: 100%;
+            padding: 0.8rem;
+            background: transparent;
+            border: 1px solid var(--accent-gold);
+            color: var(--accent-gold);
+            border-radius: 8px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .btn-add-cart:hover {
+            background: var(--accent-gold);
+            color: #000;
+        }
+
+        /* --- modales / ventanas emergentes --- */
+        .modal-overlay {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.85);
+            backdrop-filter: blur(8px);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 2000;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+            padding: 1rem;
+        }
+
+        .modal-overlay.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .modal-wrapper {
+            background: var(--bg-secondary);
+            border: 1px solid var(--accent-gold);
+            border-radius: 20px;
+            width: 100%;
+            max-width: 550px;
+            max-height: 90vh;
+            overflow-y: auto;
+            position: relative;
+            padding: 2.5rem 2rem;
+            box-shadow: var(--neon-glow);
+        }
+
+        .close-modal-btn {
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            background: none;
+            border: none;
+            color: var(--text-muted);
+            font-size: 1.8rem;
+            cursor: pointer;
+            transition: color 0.3s;
+        }
+
+        .close-modal-btn:hover {
+            color: #ff4a4a;
+        }
+
+        /* --- formulario de administración --- */
+        .admin-form-group {
+            margin-bottom: 1.2rem;
+        }
+
+        .admin-form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        .admin-form-group input, .admin-form-group select {
+            width: 100%;
+            padding: 0.8rem;
+            background: #111116;
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            border-radius: 8px;
+            color: #fff;
+        }
+
+        .admin-form-group input:focus, .admin-form-group select:focus {
+            outline: none;
+            border-color: var(--accent-gold);
+            box-shadow: 0 0 5px rgba(212, 175, 55, 0.5);
+        }
+
+        .admin-btn-submit {
+            width: 100%;
+            padding: 1rem;
+            background: var(--accent-gold);
+            color: #000;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 1rem;
+            margin-top: 1rem;
+        }
+
+        /* --- listado de productos en admin para borrar --- */
+        .admin-items-list {
+            margin-top: 2rem;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            padding-top: 1.5rem;
+        }
+
+        .admin-item-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.8rem;
+            background: #111116;
+            margin-bottom: 0.5rem;
+            border-radius: 6px;
+        }
+
+        .admin-item-row button {
+            background: #ff4a4a;
+            color: white;
+            border: none;
+            padding: 4px 10px;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+        /* --- carrito de compras --- */
+        .cart-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+            background: #111116;
+            padding: 1rem;
+            border-radius: 10px;
+        }
+
+        .cart-item-details h4 {
+            font-size: 1rem;
+            color: #fff;
+        }
+
+        .cart-item-details p {
+            color: var(--accent-gold);
+            font-size: 0.9rem;
+        }
+
+        .cart-total-box {
+            border-top: 1px solid rgba(255,255,255,0.1);
+            padding-top: 1rem;
+            margin-top: 1rem;
+            text-align: right;
+        }
+
+        /* --- pasarela de pago nequi --- */
+        .nequi-payment-card {
+            background: linear-gradient(135deg, #111116, #25143a);
+            border: 2px solid #ff007f; /* Color Neón corporativo aproximado Nequi */
+            border-radius: 15px;
+            padding: 1.5rem;
+            margin-top: 1.5rem;
+            text-align: center;
+        }
+
+        .nequi-logo-sim {
+            font-weight: bold;
+            color: #fff;
+            background: #ff007f;
+            display: inline-block;
+            padding: 2px 12px;
+            border-radius: 6px;
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+
+        .btn-nequi-action {
+            width: 100%;
+            background: #ff007f;
+            color: white;
+            border: none;
+            padding: 1rem;
+            border-radius: 8px;
+            font-weight: bold;
+            font-size: 1.1rem;
+            margin-top: 1rem;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+            box-shadow: 0 0 10px rgba(255, 0, 127, 0.4);
+        }
+
+        .btn-nequi-action:hover {
+            box-shadow: 0 0 20px rgba(255, 0, 127, 0.8);
+        }
+
+        /* --- botón flotante whatsapp fijo --- */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 25px;
+            right: 25px;
+            background-color: #25d366;
+            color: #fff;
+            border-radius: 50%;
+            width: 60px;
+            height: 60px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 30px;
+            box-shadow: 2px 2px 10px rgba(0,0,0,0.5);
+            z-index: 999;
+            transition: all 0.3s ease;
+        }
+        .whatsapp-float:hover {
+            transform: scale(1.1);
+            box-shadow: 0 0 15px #25d366;
+        }
+
+        /* --- responsivo óptimo para celulares --- */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.3rem; }
+            .hero p { font-size: 1rem; }
+            .nav-container { padding: 1rem; }
+            .brand-logo { font-size: 1.4rem; }
+            .products-grid { grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 1.2rem; }
+            .product-img-box { height: 240px; }
+            .modal-wrapper { padding: 1.5rem 1rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="nav-container">
+            <a href="#" class="brand-logo">VARIEDADES CARMEN</a>
+            <div class="nav-actions">
+                <button class="nav-btn neon-btn" onclick="openModal('adminModal')" title="Administrador">
+                    <i class="fa-solid fa-user-gear"></i>
+                </button>
+                <button class="nav-btn neon-btn" onclick="openModal('cartModal')" title="Carrito de Compras">
+                    <i class="fa-solid fa-bag-shopping"></i>
+                    <span class="cart-count" id="cartCount">0</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <section class="hero">
+        <h1>Exclusividad & Confort</h1>
+        <p>Descubre colecciones minuciosamente seleccionadas para reflejar tranquilidad, estatus y elegancia en ti y en cada rincón de tu hogar.</p>
+    </section>
+
+    <div class="categories-nav" id="categoriesNav">
+        <button class="cat-chip neon-btn active" onclick="filterCategory('todos')">Todos los catálogos</button>
+        <button class="cat-chip neon-btn" onclick="filterCategory('ropa')">Ropa</button>
+        <button class="cat-chip neon-btn" onclick="filterCategory('hogar')">Hogar</button>
+        <button class="cat-chip neon-btn" onclick="filterCategory('bienestar')">Bienestar</button>
+        <button class="cat-chip neon-btn" onclick="filterCategory('lujo')">Lujo</button>
+        <button class="cat-chip neon-btn" onclick="filterCategory('cocina')">Cocina</button>
+    </div>
+
+    <main class="shop-container">
+        <div class="products-grid" id="productsGrid">
+            </div>
+    </main>
+
+    <div class="modal-overlay" id="cartModal">
+        <div class="modal-wrapper">
+            <button class="close-modal-btn" onclick="closeModal('cartModal')">&times;</button>
+            <h2 style="margin-bottom: 1.5rem;"><i class="fa-solid fa-cart-shopping" style="color: var(--accent-gold);"></i> Tu Pedido</h2>
+            
+            <div id="cartItemsContainer">
+                </div>
+
+            <div class="cart-total-box">
+                <h3>Total: <span id="cartTotal" style="color: var(--accent-gold);">$0</span></h3>
+            </div>
+
+            <div class="nequi-payment-card">
+                <div class="nequi-logo-sim">NEQUI</div>
+                <p style="font-size: 0.9rem; color: #e0e0e0; margin-bottom: 0.5rem;">Titular de la Cuenta:</p>
+                <h3 style="color: #fff; margin-bottom: 0.5rem; letter-spacing: 0.5px;">CARMEN TERESA RAMÍREZ</h3>
+                <p style="font-size: 1.1rem; color: #ff007f; font-weight: bold;"><i class="fa-solid fa-phone"></i> 3177639575</p>
+                
+                <button class="btn-nequi-action neon-btn" onclick="checkoutOrder()">
+                    <i class="fa-solid fa-paper-plane"></i> Enviar Pedido y Pagar por Nequi
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="adminModal">
+        <div class="modal-wrapper">
+            <button class="close-modal-btn" onclick="closeModal('adminModal')">&times;</button>
+            
+            <div id="adminLoginSection">
+                <h2 style="margin-bottom: 1.5rem; text-align: center;">Acceso Administrativo</h2>
+                <div class="admin-form-group">
+                    <label>Usuario</label>
+                    <input type="text" id="adminUser" placeholder="Ej: Carmen">
+                </div>
+                <div class="admin-form-group">
+                    <label>Contraseña</label>
+                    <input type="password" id="adminPass" placeholder="••••••••">
+                </div>
+                <button class="admin-btn-submit neon-btn" onclick="loginAdmin()">Ingresar al Panel</button>
+            </div>
+
+            <div id="adminPanelSection" style="display: none;">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;">
+                    <h2>Panel de Gestión</h2>
+                    <button onclick="logoutAdmin()" style="background: none; border: 1px solid #ff4a4a; color: #ff4a4a; padding: 5px 10px; border-radius: 5px; cursor: pointer;">Cerrar Sesión</button>
+                </div>
+
+                <h3 style="font-size: 1rem; color: var(--accent-gold); margin-bottom: 1rem;">Subir Nuevo Producto</h3>
+                
+                <div class="admin-form-group">
+                    <label>Nombre del Producto</label>
+                    <input type="text" id="prodName" placeholder="Ej: Vestido Elegante Seda">
+                </div>
+                <div class="admin-form-group">
+                    <label>Precio (COP)</label>
+                    <input type="number" id="prodPrice" placeholder="Ej: 150000">
+                </div>
+                <div class="admin-form-group">
+                    <label>Catálogo / Sección</label>
+                    <select id="prodCategory">
+                        <option value="ropa">Ropa</option>
+                        <option value="hogar">Hogar</option>
+                        <option value="bienestar">Bienestar</option>
+                        <option value="lujo">Lujo</option>
+                        <option value="cocina">Cocina</option>
+                    </select>
+                </div>
+                <div class="admin-form-group">
+                    <label>URL de la Imagen del Producto</label>
+                    <input type="text" id="prodImg" placeholder="Introduce link de la foto (o usa una de muestra)">
+                    <small style="color: var(--text-muted); font-size: 0.75rem; display:block; margin-top:4px;">*Para pruebas puedes usar links de imágenes de internet.</small>
+                </div>
+                
+                <button class="admin-btn-submit neon-btn" onclick="addNewProduct()">Publicar Producto</button>
+
+                <div class="admin-items-list">
+                    <h3 style="font-size: 1rem; color: var(--accent-gold); margin-bottom: 1rem;">Inventario Actual (Quitar productos)</h3>
+                    <div id="adminProductsList">
+                        </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <a href="https://wa.me/573177639575?text=Hola%20Variedades%20Carmen,%20quiero%20hacer%20una%20consulta." class="whatsapp-float neon-btn" target="_blank" title="Escríbenos por WhatsApp">
+        <i class="fa-brands fa-whatsapp"></i>
+    </a>
+
+    <script>
+        // --- base de datos inicial de productos (mock) ---
+        let products = [
+            { id: 1, name: "Set de Cojines Terciopelo", price: 120000, category: "hogar", img: "https://images.unsplash.com/photo-1583847268964-b28dc8f51f92?q=80&w=500&auto=format&fit=crop" },
+            { id: 2, name: "Difusor de Aromas Zen", price: 85000, category: "bienestar", img: "https://images.unsplash.com/photo-1602928321679-560bb453f190?q=80&w=500&auto=format&fit=crop" },
+            { id: 3, name: "Abrigo Luxury Imperial", price: 340000, category: "lujo", img: "https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?q=80&w=500&auto=format&fit=crop" },
+            { id: 4, name: "Vajilla de Porcelana Fina", price: 290000, category: "cocina", img: "https://images.unsplash.com/photo-1610701596007-11502861affa?q=80&w=500&auto=format&fit=crop" },
+            { id: 5, name: "Blusa Elegante Lino", price: 95000, category: "ropa", img: "https://images.unsplash.com/photo-1541099649105-f69ad21f3246?q=80&w=500&auto=format&fit=crop" }
+        ];
+
+        let cart = [];
+        let currentCategory = 'todos';
+
+        // --- iniciar la app ---
+        window.onload = function() {
+            renderProducts();
+            updateCartUI();
+        };
+
+        // --- renderizar catálogo en la cuadrícula ---
+        function renderProducts() {
+            const grid = document.getElementById('productsGrid');
+            grid.innerHTML = '';
+
+            const filtered = currentCategory === 'todos' 
+                ? products 
+                : products.filter(p => p.category === currentCategory);
+
+            if(filtered.length === 0) {
+                grid.innerHTML = `<p style="grid-column: 1/-1; text-align:center; color: var(--text-muted); padding: 3rem;">No hay productos disponibles en esta sección actualmente.</p>`;
+                return;
+            }
+
+            filtered.forEach(product => {
+                const card = document.createElement('div');
+                card.className = 'product-card';
+                card.innerHTML = `
+                    <div class="product-img-box">
+                        <span class="product-tag">${product.category}</span>
+                        <img src="${product.img}" alt="${product.name}" onerror="this.src='https://images.unsplash.com/photo-1540555700478-4be289fbecef?q=80&w=500&auto=format&fit=crop'">
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-title">${product.name}</h3>
+                        <p class="product-price">$${product.price.toLocaleString('es-CO')}</p>
+                        <button class="btn-add-cart neon-btn" onclick="addToCart(${product.id})">Agregar al pedido</button>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+
+            renderAdminInventory();
+        }
+
+        // --- filtrar categorías ---
+        function filterCategory(cat) {
+            currentCategory = cat;
+            const chips = document.querySelectorAll('.cat-chip');
+            chips.forEach(chip => chip.classList.remove('active'));
+            
+            // remarcar activo
+            event.target.classList.add('active');
+            renderProducts();
+        }
+
+        // --- gestión de modales ---
+        function openModal(id) {
+            document.getElementById(id).classList.add('active');
+        }
+
+        function closeModal(id) {
+            document.getElementById(id).classList.remove('active');
+        }
+
+        // --- lógica de carrito ---
+        function addToCart(id) {
+            const prod = products.find(p => p.id === id);
+            if(prod) {
+                cart.push(prod);
+                updateCartUI();
+                
+                // Efecto visual rápido de destello neón en el botón de la bolsa
+                const bagBtn = document.querySelector('.nav-btn[onclick*="cartModal"]');
+                bagBtn.style.boxShadow = 'var(--neon-click)';
+                setTimeout(() => bagBtn.style.boxShadow = 'none', 400);
+            }
+        }
+
+        function removeFromCart(index) {
+            cart.splice(index, 1);
+            updateCartUI();
+        }
+
+        function updateCartUI() {
+            document.getElementById('cartCount').innerText = cart.length;
+            const container = document.getElementById('cartItemsContainer');
+            const totalText = document.getElementById('cartTotal');
+            
+            container.innerHTML = '';
+            let total = 0;
+
+            if(cart.length === 0) {
+                container.innerHTML = `<p style="color: var(--text-muted); text-align: center; padding: 1rem;">Tu bolsa de compras está vacía.</p>`;
+                totalText.innerText = "$0";
+                return;
+            }
+
+            cart.forEach((item, index) => {
+                total += item.price;
+                const row = document.createElement('div');
+                row.className = 'cart-item';
+                row.innerHTML = `
+                    <div class="cart-item-details">
+                        <h4>${item.name}</h4>
+                        <p>$${item.price.toLocaleString('es-CO')}</p>
+                    </div>
+                    <button onclick="removeFromCart(${index})" style="background:none; border:none; color:#ff4a4a; cursor:pointer;"><i class="fa-solid fa-trash-can"></i></button>
+                `;
+                container.appendChild(row);
+            });
+
+            totalText.innerText = `$${total.toLocaleString('es-CO')}`;
+        }
+
+        // --- procesamiento de pedido y pasarela nequi ---
+        function checkoutOrder() {
+            if(cart.length === 0) {
+                alert("Por favor agrega al menos un producto a tu pedido.");
+                return;
+            }
+
+            let total = 0;
+            let productListText = "";
+            cart.forEach((item, i) => {
+                total += item.price;
+                productListText += `- ${item.name} ($${item.price.toLocaleString('es-CO')})\n`;
+            });
+
+            const mensajeWhatsApp = `Hola Carmen Teresa, quiero realizar el siguiente pedido:\n\n${productListText}\n*Total a pagar:* $${total.toLocaleString('es-CO')}\n\nYa estoy listo para realizar la transferencia al número Nequi 3177639575.`;
+            
+            // Abrir API de WhatsApp
+            const urlEncoded = encodeURIComponent(mensajeWhatsApp);
+            window.open(`https://wa.me/573177639575?text=${urlEncoded}`, '_blank');
+            
+            // Limpiar carrito
+            cart = [];
+            updateCartUI();
+            closeModal('cartModal');
+        }
+
+        // --- autenticación administrador ---
+        function loginAdmin() {
+            const user = document.getElementById('adminUser').value;
+            const pass = document.getElementById('adminPass').value;
+
+            // Credencial básica de acceso rápido (Puedes cambiarla a tu preferencia)
+            if(user.toLowerCase() === 'carmen' && pass === 'carmen2026') {
+                document.getElementById('adminLoginSection').style.display = 'none';
+                document.getElementById('adminPanelSection').style.display = 'block';
+            } else {
+                alert("Usuario o Contraseña incorrectos. Intenta con usuario: carmen y clave: carmen2026");
+            }
+        }
+
+        function logoutAdmin() {
+            // Regresa al login del panel de manera limpia sin cerrar abruptamente
+            document.getElementById('adminUser').value = '';
+            document.getElementById('adminPass').value = '';
+            document.getElementById('adminPanelSection').style.display = 'none';
+            document.getElementById('adminLoginSection').style.display = 'block';
+        }
+
+        // --- agregar y quitar productos (administrador) ---
+        function addNewProduct() {
+            const name = document.getElementById('prodName').value;
+            const price = parseFloat(document.getElementById('prodPrice').value);
+            const category = document.getElementById('prodCategory').value;
+            let img = document.getElementById('prodImg').value;
+
+            if(!name || !price || !img) {
+                alert("Por favor completa todos los campos para subir el producto.");
+                return;
+            }
+
+            const newProd = {
+                id: Date.now(), // ID único basado en tiempo
+                name: name,
+                price: price,
+                category: category,
+                img: img
+            };
+
+            products.unshift(newProd); // Añadir al inicio
+            renderProducts();
+
+            // Limpiar inputs
+            document.getElementById('prodName').value = '';
+            document.getElementById('prodPrice').value = '';
+            document.getElementById('prodImg').value = '';
+
+            alert("¡Producto publicado con éxito en el catálogo!");
+        }
+
+        function deleteProduct(id) {
+            products = products.filter(p => p.id !== id);
+            renderProducts();
+        }
+
+        function renderAdminInventory() {
+            const listContainer = document.getElementById('adminProductsList');
+            if(!listContainer) return;
+            
+            listContainer.innerHTML = '';
+
+            products.forEach(p => {
+                const row = document.createElement('div');
+                row.className = 'admin-item-row';
+                row.innerHTML = `
+                    <span><strong>${p.name}</strong> - $${p.price.toLocaleString('es-CO')} (${p.category})</span>
+                    <button onclick="deleteProduct(${p.id})">Quitar</button>
+                `;
+                listContainer.appendChild(row);
+            });
+        }
+    </script>
+</body>
+</html>
